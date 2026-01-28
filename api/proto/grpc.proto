@@ -1,0 +1,31 @@
+syntax = "proto3";
+option go_package = "go-grpc/api";
+import "google/protobuf/empty.proto";
+
+service TaskManager {
+    rpc CreateTask (Task) returns (TaskID) {}
+    rpc DeleteTask (TaskID) returns (google.protobuf.Empty) {}
+    rpc ShowTaskInfo (TaskID) returns (Task) {}
+}
+
+message TaskID {
+    int32 task_id = 1;
+}
+
+message Task {
+    // Task identifier
+    TaskID task_id = 1;
+    // Task description
+    string description = 2;
+
+    // Current status
+    enum TaskStatus {
+        NEW = 0;
+        IN_PROGRESS = 1;
+        DONE = 2;
+    }
+    TaskStatus status = 3;
+    // Delay before execution
+    int32 delay = 5;
+}
+
